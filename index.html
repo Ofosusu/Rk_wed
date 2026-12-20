@@ -238,6 +238,23 @@
     .gallery .g1{grid-column:span 2}
     .music .txt{display:none}.music{padding:8px}
     .music.playing .bars{display:none}
+    .tabs{display:flex;width:100%}
+    .tabs button{flex:1;padding:12px 8px;font-size:.68rem;letter-spacing:.08em}
+    .gift-card .num{white-space:nowrap;font-size:clamp(1.7rem,9vw,3rem)}
+    .gift-actions .btn{padding:12px 18px}
+    .info{flex-direction:column;gap:14px;padding:26px}
+    .info h3{font-size:1.7rem}
+    .map{height:280px}
+    .hero .eyebrow{letter-spacing:.22em}
+    ol.steps li{padding-left:56px;font-size:1rem}
+    .rsvp-side h3{font-size:2.8rem}
+    .contact-row b{font-size:1.25rem}
+  }
+  @media (max-width:380px){
+    .wrap{width:90vw}
+    .hero .names{font-size:3.6rem}
+    .tabs button{font-size:.62rem;letter-spacing:.04em}
+    .choice{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
@@ -443,7 +460,7 @@
     <div class="gift-card reveal">
       <p class="lbl">Mobile Money · Gifts</p>
       <p class="num" id="giftNum">024 760 7398</p>
-      <p class="sub">Send your gift here · For enquiries call 054 263 2833</p>
+      <p class="sub">Send your gift here · For enquiries call <span style="white-space:nowrap">054 263 2833</span></p>
       <div class="gift-actions">
         <button class="btn gold" data-copy="0247607398">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>Copy number</button>
