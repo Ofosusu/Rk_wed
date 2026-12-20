@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ernest &amp; Esthella · For Glory, By His Grace</title>
+<title>Robert &amp; Somanya · For Glory, By His Grace</title>
 <meta name="description" content="Together with our families, we invite you to celebrate our marriage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -310,7 +310,7 @@
 <!-- ======= NAV ======= -->
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#home" class="mono" aria-label="Home">E<span>&amp;</span>E</a>
+    <a href="#home" class="mono" aria-label="Home">R<span>&amp;</span>S</a>
     <nav aria-label="Main navigation">
       <ul id="navlist">
         <li><a href="#home">Home</a></li>
@@ -345,7 +345,7 @@
 
   <div class="hero-inner wrap reveal">
     <p class="eyebrow">The marriage ceremony of</p>
-    <h1 class="names">Ernest<span class="amp">&amp;</span>Esthella</h1>
+    <h1 class="names">Robert<span class="amp">&amp;</span>Somanya</h1>
     <p class="invite">Together with our families, we invite you to celebrate our marriage.</p>
     <div class="divider">✦</div>
     <p class="date"><b>Saturday</b> · 14 November 2026 · <b>8:00 a.m.</b></p>
@@ -389,7 +389,7 @@
       <figcaption>We went to serve; we found each other.</figcaption>
     </figure>
     <div class="reveal">
-      <p class="eyebrow">01 · Our story · As told by Ernest</p>
+      <p class="eyebrow">01 · Our story · As told by Robert</p>
       <h2>We went to serve;<br><em>we found each other.</em></h2>
       <div class="divider" style="justify-content:flex-start">❦</div>
       <p class="lead">Our story began on a mission field, where we had both gone to serve the Lord through an evangelical mission organised by The Apostolic Church Students and Associates Chapter of KNUST in Nanketua.</p>
@@ -582,7 +582,7 @@
 </main>
 
 <footer>
-  <div class="mono">E<span style="color:var(--gold)">&amp;</span>E</div>
+  <div class="mono">R<span style="color:var(--gold)">&amp;</span>S</div>
   <p>By His grace, this far.</p>
   <small>For glory · By His grace · 14 · 11 · 2026</small>
 </footer>
@@ -659,10 +659,10 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
 /* ---- add to calendar (.ics) ---- */
 document.getElementById('calBtn').onclick=e=>{
   e.preventDefault();
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','UID:ee-wedding-20261114','DTSTART:20261114T080000Z','DTEND:20261114T160000Z',
-    'SUMMARY:Ernest & Esthella — Wedding','LOCATION:Tettehfio’s Enclave\\, behind Tema Manhean Polyclinic\\, Tema-Newtown\\, Ghana',
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','UID:rs-wedding-20261114','DTSTART:20261114T080000Z','DTEND:20261114T160000Z',
+    'SUMMARY:Robert & Somanya — Wedding','LOCATION:Tettehfio’s Enclave\\, behind Tema Manhean Polyclinic\\, Tema-Newtown\\, Ghana',
     'DESCRIPTION:Marriage ceremony at 8:00 a.m.\\, reception follows. Enquiries: 024 760 7398','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='ernest-esthella-wedding.ics';a.click();
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='robert-somanya-wedding.ics';a.click();
 };
 
 /* ---- floral gallery (placeholders for the couple's photos) ---- */
@@ -700,7 +700,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('open');
 document.getElementById('rsvpForm').onsubmit=e=>{
   e.preventDefault();
   const f=new FormData(e.target);
-  const txt=`RSVP — Ernest & Esthella's wedding\nName: ${f.get('name')}\nResponse: ${f.get('attend')}\nGuests: ${f.get('guests')}`+(f.get('msg')?`\nMessage: ${f.get('msg')}`:'');
+  const txt=`RSVP — Robert & Somanya's wedding\nName: ${f.get('name')}\nResponse: ${f.get('attend')}\nGuests: ${f.get('guests')}`+(f.get('msg')?`\nMessage: ${f.get('msg')}`:'');
   window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}`,'_blank');
   say('Opening WhatsApp…');
 };
