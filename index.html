@@ -90,6 +90,8 @@
   /* ---------- FLORAL ART ---------- */
   .art{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative;aspect-ratio:4/5}
   .art svg{width:100%;height:100%}
+  .art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+  .art:hover img{transform:scale(1.04)}
   .art figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 22px;color:#fff;font-family:var(--serif);font-style:italic;font-size:1.15rem;background:linear-gradient(transparent,rgba(9,61,46,.75))}
   .sway{animation:sway 7s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
   .sway.d2{animation-delay:-2.5s}.sway.d3{animation-delay:-4.5s}
@@ -164,14 +166,14 @@
 
   /* ---------- MOMENTS ---------- */
   .moments{background:linear-gradient(180deg,var(--cream),var(--ivory))}
-  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px;margin-top:50px}
-  .gallery .art{aspect-ratio:auto;height:100%;cursor:zoom-in;transition:.4s}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+  .gallery .art{aspect-ratio:4/5;cursor:zoom-in;transition:.4s;margin:0}
   .gallery .art:hover{transform:translateY(-6px)}
-  .gallery .g1{grid-column:span 2;grid-row:span 2}
-  .soon{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 20px;border-radius:999px;background:#fff;border:1px solid var(--gold-l);color:var(--muted);font-size:.9rem}
+    .soon{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 20px;border-radius:999px;background:#fff;border:1px solid var(--gold-l);color:var(--muted);font-size:.9rem}
   .lightbox{position:fixed;inset:0;z-index:70;background:rgba(9,30,24,.9);display:none;place-items:center;padding:4vw}
   .lightbox.open{display:grid}
-  .lightbox .art{width:min(520px,90vw);aspect-ratio:4/5}
+  .lightbox img{max-width:92vw;max-height:86vh;border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);display:block}
+  .lightbox p{color:#f3e7c4;font-family:var(--serif);font-style:italic;font-size:1.2rem;text-align:center;margin-top:14px}
   .lightbox button{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer}
 
   /* ---------- RSVP ---------- */
@@ -234,8 +236,8 @@
     .panel-head{position:static}
     .info-grid{grid-template-columns:1fr}
     .timeline{grid-template-columns:1fr}
-    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
-    .gallery .g1{grid-column:span 2}
+    .gallery{grid-template-columns:repeat(2,1fr);gap:12px}
+    .gallery .art figcaption{font-size:.95rem;padding:26px 12px 10px}
     .music .txt{display:none}.music{padding:8px}
     .music.playing .bars{display:none}
     .tabs{display:flex;width:100%}
@@ -385,25 +387,8 @@
 <section class="story" id="story">
   <div class="wrap two">
     <figure class="art reveal">
-      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
-        <rect width="400" height="500" fill="#f3ece0"/>
-        <circle cx="200" cy="230" r="170" fill="#e7f1ec"/>
-        <path d="M200 480 C 196 400 205 340 200 270" stroke="#2f7a5c" stroke-width="5" fill="none"/>
-        <path d="M150 480 C 150 400 120 330 110 270" stroke="#2f7a5c" stroke-width="4" fill="none"/>
-        <path d="M250 480 C 255 400 280 330 292 280" stroke="#2f7a5c" stroke-width="4" fill="none"/>
-        <use href="#leaf" x="150" y="330" width="40" height="100" transform="rotate(-40 170 380)"/>
-        <use href="#leaf" x="215" y="320" width="40" height="100" transform="rotate(40 235 370)"/>
-        <use href="#leaf" x="95" y="290" width="34" height="86" transform="rotate(-60 112 333)"/>
-        <use href="#leaf" x="270" y="300" width="34" height="86" transform="rotate(60 287 343)"/>
-        <g class="sway"><use href="#rose" x="110" y="150" width="180" height="180" fill="url(#gWhite)"/></g>
-        <g class="sway d2"><use href="#rose" x="40" y="200" width="130" height="130" fill="url(#gBlush)"/></g>
-        <g class="sway d3"><use href="#rose" x="235" y="210" width="120" height="120" fill="url(#gBlue)"/></g>
-        <use href="#blossom" x="70" y="120" width="70" height="70" fill="#fff"/>
-        <use href="#blossom" x="270" y="130" width="64" height="64" fill="#fff"/>
-        <use href="#blossom" x="180" y="100" width="48" height="48" fill="url(#gBlue)"/>
-        <rect x="140" y="420" width="120" height="60" rx="10" fill="#c7a24a" opacity=".9"/>
-      </svg>
-      <figcaption>We went to serve; we found each other.</figcaption>
+      <img src="photos/couple.jpg" alt="Robert and Sandra seated together, smiling" style="object-position:50% 20%">
+      <figcaption>Robert &amp; Sandra</figcaption>
     </figure>
     <div class="reveal">
       <p class="eyebrow">01 · Our story · As told by Robert</p>
@@ -549,9 +534,9 @@
 <section class="moments" id="moments">
   <div class="wrap center">
     <p class="eyebrow reveal">05 · Moments</p>
-    <h2 class="reveal">Our day, <em>through your eyes.</em></h2>
+    <h2 class="reveal">Robert &amp; Sandra, <em>in pictures.</em></h2>
     <div class="gallery" id="gallery"></div>
-    <p class="soon reveal">✿ Photos of the couple and the day will appear here soon</p>
+    <p class="soon reveal">✿ Tap a photo to see it full size</p>
   </div>
 </section>
 
@@ -682,31 +667,20 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
 });
 
 
-/* ---- floral gallery (placeholders for the couple's photos) ---- */
-const palettes=[
-  {bg:'#0f5a43',fills:['url(#gWhite)','url(#gGold)','url(#gBlush)'],cap:'Emerald & ivory'},
-  {bg:'#f3ece0',fills:['url(#gBlue)','url(#gWhite)','url(#gBlush)'],cap:'Royal blooms'},
-  {bg:'#1f3f8f',fills:['url(#gWhite)','url(#gBlush)','url(#gGold)'],cap:'Blue hour'},
-  {bg:'#e7f1ec',fills:['url(#gBlush)','url(#gWhite)','url(#gBlue)'],cap:'Garden of grace'},
-  {bg:'#f7d9cf',fills:['url(#gWhite)','url(#gBlue)','url(#gGold)'],cap:'Blush & gold'},
+/* ---- photo gallery ---- */
+const photos=[
+  {src:'photos/couple.jpg',cap:'Robert & Sandra',pos:'50% 22%'},
+  {src:'photos/sandra-smile.jpg',cap:'Sandra',pos:'40% 30%'},
+  {src:'photos/robert-suit.jpg',cap:'Robert',pos:'50% 25%'},
+  {src:'photos/sandra-glance.jpg',cap:'Sandra',pos:'30% 30%'},
+  {src:'photos/robert-smile.jpg',cap:'Robert',pos:'45% 30%'},
+  {src:'photos/sandra-evening.jpg',cap:'Sandra',pos:'42% 35%'},
 ];
-function bouquet(p,i){
-  return `<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><rect width="300" height="300" fill="${p.bg}"/>
-    <circle cx="150" cy="150" r="120" fill="#fff" opacity=".08"/>
-    <use href="#leaf" x="60" y="150" width="40" height="110" transform="rotate(-50 80 205)"/>
-    <use href="#leaf" x="200" y="150" width="40" height="110" transform="rotate(50 220 205)"/>
-    <use href="#leaf" x="130" y="190" width="40" height="110"/>
-    <g class="sway"><use href="#rose" x="80" y="70" width="140" height="140" fill="${p.fills[0]}"/></g>
-    <g class="sway d2"><use href="#rose" x="20" y="120" width="100" height="100" fill="${p.fills[1]}"/></g>
-    <g class="sway d3"><use href="#rose" x="185" y="115" width="100" height="100" fill="${p.fills[2]}"/></g>
-    <use href="#blossom" x="${40+i*7}" y="40" width="54" height="54" fill="#fff"/>
-    <use href="#blossom" x="${210-i*5}" y="50" width="44" height="44" fill="#fff"/></svg>`;
-}
 const gal=document.getElementById('gallery');
-palettes.forEach((p,i)=>{
-  const f=document.createElement('figure');f.className='art reveal g'+(i+1);
-  f.innerHTML=bouquet(p,i)+`<figcaption>${p.cap}</figcaption>`;
-  f.onclick=()=>{document.getElementById('lbInner').innerHTML=`<div class="art">${bouquet(p,i)}<figcaption>${p.cap}</figcaption></div>`;document.getElementById('lightbox').classList.add('open')};
+photos.forEach((p,i)=>{
+  const f=document.createElement('figure');f.className='art reveal';
+  f.innerHTML=`<img src="${p.src}" alt="${p.cap}" loading="lazy" style="object-position:${p.pos}"><figcaption>${p.cap}</figcaption>`;
+  f.onclick=()=>{document.getElementById('lbInner').innerHTML=`<img src="${p.src}" alt="${p.cap}"><p>${p.cap}</p>`;document.getElementById('lightbox').classList.add('open')};
   gal.appendChild(f);io.observe(f);
 });
 const lb=document.getElementById('lightbox');
