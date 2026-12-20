@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Robert &amp; Somanya · For Glory, By His Grace</title>
+<title>Robert &amp; Sandra · For Glory, By His Grace</title>
 <meta name="description" content="Together with our families, we invite you to celebrate our marriage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -362,7 +362,7 @@
 
   <div class="hero-inner wrap reveal">
     <p class="eyebrow">The marriage ceremony of</p>
-    <h1 class="names">Robert<span class="amp">&amp;</span>Somanya</h1>
+    <h1 class="names">Robert<span class="amp">&amp;</span>Sandra</h1>
     <p class="invite">Together with our families, we invite you to celebrate our marriage.</p>
     <div class="divider">✦</div>
     <p class="date"><b>Next year</b> · 2027</p>
@@ -441,7 +441,6 @@
       <div class="swatches">
         <div class="sw"><i style="background:#0f5a43"></i>Emerald green</div>
         <div class="sw"><i style="background:linear-gradient(135deg,#e9c66d,#b98d2d)"></i>Gold</div>
-        <div class="sw"><i style="background:#1f3f8f"></i>Royal blue</div>
         <div class="sw"><i style="background:#fff;outline:1px solid #e6dcc4"></i>White</div>
       </div>
     </div>
@@ -684,7 +683,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('open');
 document.getElementById('rsvpForm').onsubmit=e=>{
   e.preventDefault();
   const f=new FormData(e.target);
-  const txt=`RSVP — Robert & Somanya's wedding\nName: ${f.get('name')}\nResponse: ${f.get('attend')}\nGuests: ${f.get('guests')}`+(f.get('msg')?`\nMessage: ${f.get('msg')}`:'');
+  const txt=`RSVP — Robert & Sandra's wedding\nName: ${f.get('name')}\nResponse: ${f.get('attend')}\nGuests: ${f.get('guests')}`+(f.get('msg')?`\nMessage: ${f.get('msg')}`:'');
   window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}`,'_blank');
   say('Opening WhatsApp…');
 };
