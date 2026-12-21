@@ -618,7 +618,7 @@
 </footer>
 
 <!-- ======= MUSIC ======= -->
-<audio id="song" src="https://forglorybyhisgrace.com/audio/goodness-of-god.mp3" preload="none" loop></audio>
+<audio id="song" src="https://forglorybyhisgrace.com/audio/goodness-of-god.mp3" preload="metadata" loop></audio>
 <button class="music" id="musicBtn" aria-label="Play wedding music" aria-pressed="false">
   <span class="disc"><svg id="musicIco" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
   <span class="txt"><small>Our song</small><b>Goodness of God</b></span>
@@ -730,12 +730,29 @@ const song=document.getElementById('song'), mb=document.getElementById('musicBtn
 let started=false;
 function setUI(p){mb.classList.toggle('playing',p);mb.setAttribute('aria-pressed',p);mb.setAttribute('aria-label',p?'Pause wedding music':'Play wedding music');
   ico.innerHTML=p?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>'}
+let userPaused=false;
+async function playSong(){
+  if(!started && song.readyState>0){song.currentTime=13;started=true}
+  await song.play(); setUI(true); if(!petalTimer) startPetals();
+}
 mb.onclick=async()=>{
   if(song.paused){
-    try{ if(!started){song.currentTime=13;started=true} await song.play(); setUI(true); if(!petalTimer) startPetals(); }
-    catch(err){ say('Tap again to play the music') }
-  } else { song.pause(); setUI(false) }
+    userPaused=false;
+    try{ await playSong() } catch(err){ say('Tap again to play the music') }
+  } else { song.pause(); setUI(false); userPaused=true }
 };
+
+/* ---- start the music as soon as the guest scrolls or touches the page ----
+   Browsers only allow sound after a real interaction, so we try on every
+   scroll/touch/click/key until one is accepted, then stop listening. */
+const autoEvents=['scroll','wheel','touchstart','touchend','pointerdown','keydown'];
+function stopAuto(){autoEvents.forEach(e=>removeEventListener(e,tryAuto,true))}
+function tryAuto(e){
+  if(userPaused || !song.paused) return stopAuto();
+  if(e.target && e.target.closest && e.target.closest('#musicBtn')) return; // the button handles itself
+  playSong().then(stopAuto).catch(()=>{});
+}
+autoEvents.forEach(e=>addEventListener(e,tryAuto,{capture:true,passive:true}));
 song.addEventListener('loadedmetadata',()=>{ if(!started){song.currentTime=13;started=true} },{once:true});
 
 /* ---- falling petals while music plays ---- */
