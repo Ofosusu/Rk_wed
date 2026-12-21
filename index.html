@@ -241,6 +241,26 @@
   .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;z-index:80;pointer-events:none}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
+  /* ---------- WELCOME / OPEN INVITATION ---------- */
+  .welcome{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:30px 20px;overflow:auto;
+    background:radial-gradient(800px 500px at 50% 0%,rgba(199,162,74,.28),transparent 70%),linear-gradient(160deg,#0f5a43,#093d2e 70%);color:#f3e7c4;
+    transition:opacity .9s ease,visibility .9s ease}
+  .welcome.gone{opacity:0;visibility:hidden}
+  .welcome::before{content:"";position:absolute;inset:14px;border:1px solid rgba(199,162,74,.45);border-radius:26px;pointer-events:none}
+  .welcome-card{position:relative;max-width:420px;width:100%;animation:fade 1s ease both}
+  .welcome .w-photo{width:min(210px,52vw);aspect-ratio:3/4;margin:0 auto 22px;border-radius:999px 999px 22px 22px;overflow:hidden;border:4px solid #fff;box-shadow:0 0 0 1px var(--gold),0 24px 50px -20px rgba(0,0,0,.6)}
+  .welcome .w-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+  .welcome .eyebrow{color:var(--gold)}
+  .welcome .w-names{font-family:var(--script);font-size:clamp(3.2rem,13vw,4.6rem);color:#fff;line-height:1;margin:10px 0 6px}
+  .welcome .w-names span{color:var(--gold);font-size:.6em}
+  .welcome .w-date{font-family:var(--serif);font-size:1.25rem;letter-spacing:.08em;color:var(--gold-l);margin-bottom:28px}
+  .welcome .btn{font-size:.9rem;padding:16px 34px;background:var(--gold);border-color:var(--gold);color:#fff;animation:pulse 2.4s ease-in-out infinite}
+  .welcome .btn:hover{background:var(--gold-d)}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(199,162,74,.55)}50%{box-shadow:0 0 0 14px rgba(199,162,74,0)}}
+  .welcome .w-hint{margin-top:14px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,231,196,.7)}
+  .welcome .w-skip{margin-top:18px;background:none;border:0;color:rgba(243,231,196,.75);font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer}
+  body.locked{overflow:hidden}
+
   /* reveal */
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
   .reveal.in{opacity:1;transform:none}
@@ -281,7 +301,21 @@
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 </head>
-<body>
+<body class="locked">
+
+<!-- ======= OPEN INVITATION (gives the tap browsers need before music can play) ======= -->
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="welcome-card">
+    <div class="w-photo"><img src="photos/main-800.jpg" alt="Robert and Sandra"></div>
+    <p class="eyebrow">You are invited to the traditional marriage of</p>
+    <h2 class="w-names" id="wTitle">Robert <span>&amp;</span> Sandra</h2>
+    <p class="w-date">27 · 02 · 2027</p>
+    <button class="btn" id="openInvite" type="button">✦ Open Invitation</button>
+    <p class="w-hint">♪ with music</p>
+    <button class="w-skip" id="openQuiet" type="button">Open without music</button>
+  </div>
+</div>
+
 
 <!-- ======= Reusable flower drawings ======= -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -618,7 +652,7 @@
 </footer>
 
 <!-- ======= MUSIC ======= -->
-<audio id="song" src="https://forglorybyhisgrace.com/audio/goodness-of-god.mp3" preload="metadata" loop></audio>
+<audio id="song" src="https://forglorybyhisgrace.com/audio/goodness-of-god.mp3#t=13" preload="metadata" loop></audio>
 <button class="music" id="musicBtn" aria-label="Play wedding music" aria-pressed="false">
   <span class="disc"><svg id="musicIco" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
   <span class="txt"><small>Our song</small><b>Goodness of God</b></span>
@@ -749,10 +783,21 @@ const autoEvents=['scroll','wheel','touchstart','touchend','pointerdown','keydow
 function stopAuto(){autoEvents.forEach(e=>removeEventListener(e,tryAuto,true))}
 function tryAuto(e){
   if(userPaused || !song.paused) return stopAuto();
-  if(e.target && e.target.closest && e.target.closest('#musicBtn')) return; // the button handles itself
+  if(e.target && e.target.closest && e.target.closest('#musicBtn, #welcome')) return; // these handle music themselves
   playSong().then(stopAuto).catch(()=>{});
 }
 autoEvents.forEach(e=>addEventListener(e,tryAuto,{capture:true,passive:true}));
+
+/* ---- open invitation: this tap starts the song on every phone and laptop ---- */
+const welcome=document.getElementById('welcome');
+function openInvite(withMusic){
+  if(withMusic){ userPaused=false; playSong().catch(()=>say('Tap the music button to play the song')); }
+  else { userPaused=true; stopAuto(); song.pause(); setUI(false); }
+  welcome.classList.add('gone'); document.body.classList.remove('locked');
+  scrollTo(0,0); setTimeout(()=>welcome.remove(),1000);
+}
+document.getElementById('openInvite').onclick=()=>openInvite(true);
+document.getElementById('openQuiet').onclick=()=>openInvite(false);
 song.addEventListener('loadedmetadata',()=>{ if(!started){song.currentTime=13;started=true} },{once:true});
 
 /* ---- falling petals while music plays ---- */
