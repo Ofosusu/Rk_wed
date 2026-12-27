@@ -221,6 +221,13 @@
   .choice span{display:block;text-align:center;padding:14px;border-radius:14px;border:1px solid #e2d8bf;background:#fff;text-transform:none;letter-spacing:0;font-size:1rem;color:var(--ink);transition:.2s}
   .choice input:checked+span{background:var(--emerald);color:#fff;border-color:var(--emerald)}
   .choice input:focus-visible+span{box-shadow:0 0 0 4px var(--emerald-l)}
+  .person{position:relative;padding:18px 0;border-top:1px solid rgba(255,255,255,.18)}
+  .person small{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l)}
+  .person b{display:block;margin:4px 0 12px;font-size:1.2rem;font-weight:500;color:#fff}
+  .person b span{white-space:nowrap}
+  .person-links{display:flex;gap:10px;flex-wrap:wrap}
+  .person-links a{padding:10px 20px;border:1px solid var(--gold);border-radius:999px;color:#fff;text-decoration:none;font-size:.9rem}
+  .person-links a:hover{background:var(--gold)}
   form .btn{justify-content:center}
   .form-note{font-size:.85rem;color:var(--muted);text-align:center}
 
@@ -639,15 +646,23 @@
       <div class="rsvp-side">
         <svg class="deco" viewBox="0 0 400 400"><use href="#corner"/></svg>
         <h3>With love</h3>
-        <p>Let us know if you’ll be joining us. For enquiries or changes to your response, give us a call.</p>
-        <a class="contact-row" href="tel:+233542632833">
-          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></span>
-          <span><small>Call for enquiries</small><b>054 263 2833</b></span>
-        </a>
-        <a class="contact-row" target="_blank" rel="noopener" href="https://wa.me/233542632833">
-          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg></span>
-          <span><small>Chat on WhatsApp</small><b>054 263 2833</b></span>
-        </a>
+        <p>Let us know if you’ll be joining us. For enquiries or changes to your response, call or message David or Rose.</p>
+        <div class="person">
+          <small>Groom’s side</small>
+          <b>David · <span>054 263 2833</span></b>
+          <div class="person-links">
+            <a href="tel:+233542632833" aria-label="Call David">Call</a>
+            <a href="https://wa.me/233542632833" target="_blank" rel="noopener" aria-label="WhatsApp David">WhatsApp</a>
+          </div>
+        </div>
+        <div class="person">
+          <small>Bride’s side</small>
+          <b>Rose · <span>055 205 6242</span></b>
+          <div class="person-links">
+            <a href="tel:+233552056242" aria-label="Call Rose">Call</a>
+            <a href="https://wa.me/233552056242" target="_blank" rel="noopener" aria-label="WhatsApp Rose">WhatsApp</a>
+          </div>
+        </div>
       </div>
       <form id="rsvpForm">
         <label>Your full name<input name="name" required placeholder="e.g. Ama Mensah"></label>
@@ -662,8 +677,15 @@
           <select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select>
         </label>
         <label>A message for the couple<textarea name="msg" rows="3" placeholder="Your wishes and prayers…"></textarea></label>
+        <div>
+          <label style="margin-bottom:8px">Send your RSVP to</label>
+          <div class="choice">
+            <label><input type="radio" name="to" value="david" checked><span>David · Groom’s side</span></label>
+            <label><input type="radio" name="to" value="rose"><span>Rose · Bride’s side</span></label>
+          </div>
+        </div>
         <button class="btn" type="submit">Send RSVP via WhatsApp</button>
-        <p class="form-note">Your reply opens in WhatsApp, ready to send to 054 263 2833.</p>
+        <p class="form-note" id="rsvpNote">Your reply opens in WhatsApp, ready to send to David on 054 263 2833.</p>
       </form>
     </div>
   </div>
@@ -687,7 +709,10 @@
 <div class="lightbox" id="lightbox"><button aria-label="Close">&times;</button><div id="lbInner"></div></div>
 
 <script>
-const PHONE = '233542632833'; // RSVP replies go here (054 263 2833)
+const RSVP_TO = { // RSVP replies go to whichever contact the guest picks
+  david:{name:'David',wa:'233542632833',show:'054 263 2833'},
+  rose:{name:'Rose',wa:'233552056242',show:'055 205 6242'}
+};
 
 /* ---- nav: scroll state, progress, active link ---- */
 const nav=document.getElementById('nav'), prog=document.getElementById('progress');
@@ -780,9 +805,14 @@ document.getElementById('rsvpForm').onsubmit=e=>{
   e.preventDefault();
   const f=new FormData(e.target);
   const txt=`RSVP — Robert & Sandra's wedding\nName: ${f.get('name')}\nResponse: ${f.get('attend')}\nGuests: ${f.get('guests')}`+(f.get('msg')?`\nMessage: ${f.get('msg')}`:'');
-  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}`,'_blank');
+  window.open(`https://wa.me/${RSVP_TO[f.get('to')].wa}?text=${encodeURIComponent(txt)}`,'_blank');
   say('Opening WhatsApp…');
 };
+
+document.querySelectorAll('#rsvpForm [name=to]').forEach(r=>r.addEventListener('change',()=>{
+  const c=RSVP_TO[r.value];
+  document.getElementById('rsvpNote').textContent=`Your reply opens in WhatsApp, ready to send to ${c.name} on ${c.show}.`;
+}));
 
 /* ---- music ---- */
 const song=document.getElementById('song'), mb=document.getElementById('musicBtn'), ico=document.getElementById('musicIco');
