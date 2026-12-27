@@ -100,8 +100,6 @@
   .countdown small{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
   .cd-note{font-family:var(--serif);font-style:italic;color:var(--muted);margin:-14px 0 30px;font-size:1.15rem}
   .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .scroll-cue{margin-top:44px;display:inline-flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none}
-  .scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:cue 2s infinite}
   @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
   /* ---------- FLORAL ART ---------- */
@@ -222,7 +220,6 @@
   .choice input:checked+span{background:var(--emerald);color:#fff;border-color:var(--emerald)}
   .choice input:focus-visible+span{box-shadow:0 0 0 4px var(--emerald-l)}
   .person{position:relative;padding:18px 0;border-top:1px solid rgba(255,255,255,.18)}
-  .person small{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l)}
   .person b{display:block;margin:4px 0 12px;font-size:1.2rem;font-weight:500;color:#fff}
   .person b span{white-space:nowrap}
   .person-links{display:flex;gap:10px;flex-wrap:wrap}
@@ -286,7 +283,6 @@
     .hero-grid{grid-template-columns:minmax(0,1fr);gap:44px}
     .hero-photo{max-width:min(330px,76vw)}
     .hero .names{font-size:clamp(1.6rem,9.7vw,4.9rem)}
-    .scroll-cue{display:none}
     .two,.panel.on,.rsvp-box{grid-template-columns:1fr}
     .panel-head{position:static}
     .info-grid{grid-template-columns:1fr}
@@ -458,7 +454,6 @@
       <a href="#rsvp" class="btn">Kindly RSVP</a>
       <a href="#story" class="btn ghost">Our story</a>
     </div>
-    <a href="#story" class="scroll-cue">Scroll<i></i></a>
     </div>
   </div>
 </section>
@@ -471,7 +466,7 @@
       <figcaption>Robert &amp; Sandra</figcaption>
     </figure>
     <div class="reveal">
-      <p class="eyebrow">01 · Our story · As told by Robert</p>
+      <p class="eyebrow">01 · Our story</p>
       <h2>We came to worship;<br><em>God connected our lives.</em></h2>
       <div class="divider" style="justify-content:flex-start">❦</div>
       <p class="lead">Our story began in church at Potter’s Life Chapel, a place where we both came to worship God and grow in our faith. At first, I never imagined that the woman I saw in church would one day become my wife.</p>
@@ -648,7 +643,6 @@
         <h3>With love</h3>
         <p>Let us know if you’ll be joining us. For enquiries or changes to your response, call or message David or Rose.</p>
         <div class="person">
-          <small>Groom’s side</small>
           <b>David · <span>054 263 2833</span></b>
           <div class="person-links">
             <a href="tel:+233542632833" aria-label="Call David">Call</a>
@@ -656,7 +650,6 @@
           </div>
         </div>
         <div class="person">
-          <small>Bride’s side</small>
           <b>Rose · <span>055 205 6242</span></b>
           <div class="person-links">
             <a href="tel:+233552056242" aria-label="Call Rose">Call</a>
@@ -680,8 +673,8 @@
         <div>
           <label style="margin-bottom:8px">Send your RSVP to</label>
           <div class="choice">
-            <label><input type="radio" name="to" value="david" checked><span>David · Groom’s side</span></label>
-            <label><input type="radio" name="to" value="rose"><span>Rose · Bride’s side</span></label>
+            <label><input type="radio" name="to" value="david" checked><span>David</span></label>
+            <label><input type="radio" name="to" value="rose"><span>Rose</span></label>
           </div>
         </div>
         <button class="btn" type="submit">Send RSVP via WhatsApp</button>
