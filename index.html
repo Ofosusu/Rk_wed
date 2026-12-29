@@ -200,6 +200,10 @@
   .gallery .art{aspect-ratio:4/5;cursor:zoom-in;transition:.4s;margin:0}
   .gallery .art:hover{transform:translateY(-6px)}
     .soon{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 20px;border-radius:999px;background:#fff;border:1px solid var(--gold-l);color:var(--muted);font-size:.9rem}
+  /* photo protection: no drag, long-press save, select or print */
+  img{pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .art,.w-photo,.lightbox{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  @media print{img{display:none!important}}
   .lightbox{position:fixed;inset:0;z-index:70;background:rgba(9,30,24,.9);display:none;place-items:center;padding:4vw}
   .lightbox.open{display:grid}
   .lightbox img{max-width:92vw;max-height:86vh;border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);display:block}
@@ -708,7 +712,7 @@
 <footer>
   <div class="mono">R<span style="color:var(--gold)">&amp;</span>S</div>
   <p>By His grace, this far.</p>
-  <small>For glory · By His grace · 27 · 02 · 2027</small>
+  <small>For glory · By His grace · 27 · 02 · 27</small>
 </footer>
 
 <!-- ======= MUSIC ======= -->
@@ -792,6 +796,15 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.tab));
 });
 
+
+/* ---- photo protection: deters casual saving (screenshots cannot be blocked by a website) ---- */
+const PHOTOS='.art,.w-photo,.lightbox,img';
+['contextmenu','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{
+  if(e.target.closest && e.target.closest(PHOTOS)) e.preventDefault();
+}));
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase()==='s') e.preventDefault();
+});
 
 /* ---- photo gallery ---- */
 const photos=[
